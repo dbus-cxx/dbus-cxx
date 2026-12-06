@@ -179,6 +179,7 @@ add_test( NAME multiplereturn2 COMMAND dbus-wrapper-data-tests.sh send_multipler
 add_test( NAME send-complex COMMAND dbus-wrapper-data-tests.sh send_complex )
 add_test( NAME error-return COMMAND dbus-wrapper-data-tests.sh error_return )
 add_test( NAME nested-tuple COMMAND dbus-wrapper-data-tests.sh nested_tuple )
+add_test( NAME call-void-method-no-reply COMMAND dbus-wrapper-data-tests.sh void_method_no_reply)
 
 #
 # Signal tests - make sure we can tx and rx singals correctly

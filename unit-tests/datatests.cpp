@@ -26,6 +26,8 @@
 #include "test_macros.h"
 #include "custom-type.h"
 
+#include <dbus-cxx/callmessage.h>
+
 std::shared_ptr<DBus::Dispatcher> dispatch;
 std::shared_ptr<DBus::Connection> conn;
 
@@ -326,6 +328,18 @@ bool data_nested_tuple() {
     return reuslt;
 }
 
+bool data_void_method_no_reply() {
+    std::shared_ptr<DBus::CallMessage> callmsg = void_method_proxy->create_call_message();
+    callmsg->set_no_reply();
+    std::shared_ptr<const DBus::ReturnMessage> rep = void_method_proxy->call(callmsg);
+    if(rep){
+        // Since we expect no reply, we should not have a valid return message.  fail.
+        return false;
+    }
+
+    return true;
+}
+
 #define ADD_TEST(name) do{ if( test_name == STRINGIFY(name) ){ \
             ret = data_##name();\
         } \
@@ -365,6 +379,7 @@ int main( int argc, char** argv )
         ADD_TEST(send_multiplereturn2);
         ADD_TEST(error_return);
         ADD_TEST(nested_tuple);
+        ADD_TEST(void_method_no_reply);
 
     	std::cout << "Test case \"" + test_name + "\" " + (ret ? "PASSED" : "FAIL") << std::endl;
 

@@ -432,6 +432,11 @@ std::shared_ptr<ReturnMessage> Connection::send_with_reply_blocking_impl( std::s
             replySerialExpceted = write_single_message( message );
         }
 
+        if(message->flags() & DBUSCXX_MESSAGE_NO_REPLY_EXPECTED){
+            // No reply is expected for this message, so bail out early
+            return retmsg;
+        }
+
         /*
          * Read messages until we find the one with the serial that we are expecting
          */
@@ -506,6 +511,11 @@ std::shared_ptr<ReturnMessage> Connection::send_with_reply_blocking_impl( std::s
             outgoing.serial = m_priv->m_currentSerial++;
             m_priv->m_outgoingMessages.push( outgoing );
             serial = outgoing.serial;
+
+            if(message->flags() & DBUSCXX_MESSAGE_NO_REPLY_EXPECTED){
+                // No reply is expected for this message, so bail out early
+                return retmsg;
+            }
 
             // Add this to our expecting responses
             ex = std::make_shared<ExpectingResponse>();

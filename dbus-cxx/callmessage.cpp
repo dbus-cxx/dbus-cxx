@@ -68,6 +68,7 @@ std::shared_ptr<ReturnMessage> CallMessage::create_reply() const {
     retmsg->set_destination( sender() );
 
     if( flags() & DBUSCXX_MESSAGE_NO_REPLY_EXPECTED ) {
+        SIMPLELOGGER_DEBUG( "DBus.CallMessage", "no reply is expected" );
         retmsg->invalidate();
     }
 
