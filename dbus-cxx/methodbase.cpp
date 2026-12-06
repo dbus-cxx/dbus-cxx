@@ -49,6 +49,9 @@ std::string MethodBase::arg_name( size_t i ) const {
 }
 
 uint32_t MethodBase::sendMessage( std::shared_ptr<Connection> connection, const std::shared_ptr<const Message> message ) {
+    if(!message->is_valid()){
+        return 0;
+    }
     connection << message;
     return 0;
 }
